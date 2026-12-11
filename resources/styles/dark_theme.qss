@@ -1,0 +1,713 @@
+/* ==========================================================================
+   CyberShield - Global Dark Cybersecurity Theme (Qt Style Sheet)
+   ==========================================================================
+   Color Palette:
+     Main Background:   #0B1120
+     Sidebar:           #111827
+     Card Surface:      #182235
+     Primary Blue:      #3B82F6
+     Cyan Accent:       #06B6D4
+     Success Green:     #22C55E
+     Warning Amber:     #F59E0B
+     Danger Red:        #EF4444
+     Main Text:         #F8FAFC
+     Secondary Text:    #94A3B8
+     Border:            #263449
+   ========================================================================== */
+
+/* ---------- Base & Window ---------- */
+QMainWindow {
+    background-color: #0B1120;
+    color: #F8FAFC;
+}
+
+QWidget {
+    background-color: transparent;
+    color: #F8FAFC;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
+QWidget#centralContainer {
+    background-color: #0B1120;
+}
+
+/* ---------- Cards & Containers ---------- */
+QFrame#welcomeCard,
+QFrame[card="true"] {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 12px;
+}
+
+QFrame#divider {
+    background-color: #263449;
+    max-height: 1px;
+    min-height: 1px;
+    border: none;
+}
+
+/* ---------- Typography & Labels ---------- */
+QLabel {
+    color: #F8FAFC;
+    background-color: transparent;
+}
+
+QLabel#brandTitle {
+    color: #F8FAFC;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+QLabel#brandSubtitle {
+    color: #06B6D4;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#appCategory {
+    color: #94A3B8;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+QLabel#pageTitle {
+    color: #F8FAFC;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+QLabel#sectionTitle {
+    color: #F8FAFC;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QLabel#mutedText {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+/* ---------- Status Badges ---------- */
+QLabel#statusBadge,
+QLabel[badge="success"] {
+    background-color: rgba(34, 197, 94, 0.14);
+    color: #22C55E;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel[badge="warning"] {
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel[badge="danger"] {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #EF4444;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel[badge="info"] {
+    background-color: rgba(59, 130, 246, 0.14);
+    color: #3B82F6;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+QPushButton {
+    background-color: #3B82F6;
+    color: #F8FAFC;
+    border: 1px solid #3B82F6;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+
+QPushButton:pressed {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+QPushButton:disabled {
+    background-color: #1E293B;
+    border-color: #263449;
+    color: #64748B;
+}
+
+QPushButton[variant="secondary"] {
+    background-color: #182235;
+    color: #F8FAFC;
+    border: 1px solid #263449;
+}
+
+QPushButton[variant="secondary"]:hover {
+    background-color: #1F2C44;
+    border-color: #3B82F6;
+}
+
+QPushButton[variant="secondary"]:pressed {
+    background-color: #111827;
+}
+
+QPushButton[variant="danger"] {
+    background-color: #EF4444;
+    color: #F8FAFC;
+    border: 1px solid #EF4444;
+}
+
+QPushButton[variant="danger"]:hover {
+    background-color: #DC2626;
+    border-color: #DC2626;
+}
+
+QPushButton[variant="danger"]:pressed {
+    background-color: #B91C1C;
+}
+
+/* ---------- Navigation Elements (Foundation for Phase 2+) ---------- */
+QWidget#sidebar {
+    background-color: #111827;
+    border-right: 1px solid #263449;
+}
+
+QWidget#topBar {
+    background-color: #111827;
+    border-bottom: 1px solid #263449;
+}
+
+QPushButton[navItem="true"] {
+    background-color: transparent;
+    color: #94A3B8;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QPushButton[navItem="true"]:hover {
+    background-color: #182235;
+    color: #F8FAFC;
+}
+
+QPushButton[navItem="true"][active="true"] {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #F8FAFC;
+    border-left: 3px solid #3B82F6;
+    font-weight: 600;
+}
+
+/* ---------- Input Fields ---------- */
+QLineEdit,
+QTextEdit,
+QPlainTextEdit,
+QSpinBox,
+QComboBox {
+    background-color: #111827;
+    color: #F8FAFC;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 8px 12px;
+    selection-background-color: #3B82F6;
+    selection-color: #F8FAFC;
+}
+
+QLineEdit:hover,
+QTextEdit:hover,
+QPlainTextEdit:hover,
+QSpinBox:hover,
+QComboBox:hover {
+    border-color: #3B4E6B;
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus,
+QSpinBox:focus,
+QComboBox:focus {
+    border: 1px solid #3B82F6;
+    background-color: #0F172A;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #182235;
+    color: #F8FAFC;
+    border: 1px solid #263449;
+    selection-background-color: #3B82F6;
+    selection-color: #F8FAFC;
+    outline: none;
+}
+
+/* ---------- Tables ---------- */
+QTableWidget,
+QTableView {
+    background-color: #182235;
+    alternate-background-color: #141D2E;
+    color: #F8FAFC;
+    gridline-color: #263449;
+    border: 1px solid #263449;
+    border-radius: 10px;
+    selection-background-color: rgba(59, 130, 246, 0.25);
+    selection-color: #F8FAFC;
+    outline: none;
+}
+
+QTableWidget::item,
+QTableView::item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #263449;
+}
+
+QTableWidget::item:hover,
+QTableView::item:hover {
+    background-color: rgba(59, 130, 246, 0.10);
+}
+
+QHeaderView::section {
+    background-color: #111827;
+    color: #94A3B8;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid #263449;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ---------- Scroll Areas & Scrollbars ---------- */
+QScrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background-color: #0B1120;
+    width: 10px;
+    margin: 0px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #263449;
+    min-height: 28px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #3B82F6;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #0B1120;
+    height: 10px;
+    margin: 0px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #263449;
+    min-width: 28px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #3B82F6;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* ---------- Tooltips & Status Bar ---------- */
+QToolTip {
+    background-color: #111827;
+    color: #F8FAFC;
+    border: 1px solid #263449;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+QStatusBar {
+    background-color: #111827;
+    color: #94A3B8;
+    border-top: 1px solid #263449;
+}
+
+/* ==========================================================================
+   Phase 2 Extensions - Sidebar, TopBar, StatCards, Charts & Dialogs
+   ========================================================================== */
+
+QStackedWidget#pageStack {
+    background-color: #0B1120;
+}
+
+/* ---------- Sidebar Brand & Profile ---------- */
+QLabel#sidebarBrand {
+    color: #F8FAFC;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+QLabel#sidebarSubtitle {
+    color: #06B6D4;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+QLabel#sidebarSectionLabel {
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding-left: 8px;
+}
+
+QFrame#sidebarProfileCard {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 10px;
+}
+
+QLabel#avatarBadge {
+    background-color: rgba(59, 130, 246, 0.22);
+    color: #3B82F6;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    border-radius: 17px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QLabel#avatarBadgeSmall {
+    background-color: rgba(59, 130, 246, 0.22);
+    color: #3B82F6;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#profileName {
+    color: #F8FAFC;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#logoutButton:hover {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #EF4444;
+}
+
+/* ---------- TopBar Controls ---------- */
+QPushButton#iconButton {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 0px;
+}
+
+QPushButton#iconButton:hover {
+    background-color: #1F2C44;
+    border-color: #3B82F6;
+}
+
+QFrame#topBarProfile {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 8px;
+}
+
+/* ---------- Page Headings & Stat Cards ---------- */
+QLabel#pageHeading {
+    color: #F8FAFC;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+QLabel#pageSubtitle {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+QLabel#statTitle {
+    color: #94A3B8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#statValue {
+    color: #F8FAFC;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* ---------- Placeholder Chart Area ---------- */
+QFrame#chartPlaceholder {
+    background-color: #111827;
+    border: 1px dashed #263449;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* ---------- Checkboxes & Message Boxes ---------- */
+QCheckBox {
+    color: #F8FAFC;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #263449;
+    background-color: #111827;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #3B82F6;
+    border-color: #3B82F6;
+}
+
+QMessageBox {
+    background-color: #182235;
+    color: #F8FAFC;
+}
+
+QMessageBox QLabel {
+    color: #F8FAFC;
+}
+
+/* ==========================================================================
+   Phase 3 Extensions - Administrator Login Screen
+   ========================================================================== */
+
+QWidget#loginWindow,
+QWidget#loginFormPanel {
+    background-color: #0B1120;
+}
+
+QFrame#loginBrandPanel {
+    background-color: #111827;
+    border-right: 1px solid #263449;
+}
+
+QLabel#loginBrandName {
+    color: #F8FAFC;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+QLabel#loginTagBadge {
+    background-color: rgba(6, 182, 212, 0.14);
+    color: #06B6D4;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+QLabel#loginHeroHeading {
+    color: #F8FAFC;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+QFrame#loginAccentBar {
+    background-color: #06B6D4;
+    border-radius: 2px;
+    border: none;
+}
+
+QLabel#loginHeroDescription {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+QFrame#loginFeaturePill {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 9px;
+}
+
+QLabel#loginFeatureText {
+    color: #F8FAFC;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QFrame#loginCard {
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 12px;
+}
+
+QLabel#loginCardHeading {
+    color: #F8FAFC;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+QLabel#inputLabel {
+    color: #F8FAFC;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QFrame#passwordContainer {
+    background-color: #111827;
+    border: 1px solid #263449;
+    border-radius: 8px;
+}
+
+QFrame#passwordContainer:hover {
+    border-color: #3B4E6B;
+}
+
+QLineEdit#passwordInnerInput {
+    background-color: transparent;
+    border: none;
+    padding: 8px 10px;
+    color: #F8FAFC;
+}
+
+QLineEdit#passwordInnerInput:focus {
+    background-color: transparent;
+    border: none;
+}
+
+QPushButton#passwordToggleButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0px;
+}
+
+QPushButton#passwordToggleButton:hover {
+    background-color: #182235;
+}
+
+QLabel#loginErrorLabel {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #EF4444;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#loginPrimaryButton {
+    background-color: #3B82F6;
+    color: #F8FAFC;
+    border: 1px solid #3B82F6;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+QPushButton#loginPrimaryButton:hover {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+
+QPushButton#loginPrimaryButton:pressed {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+/* ==========================================================================
+   Phase 4 Extensions - Data-Driven Dashboard
+   ========================================================================== */
+
+QLabel#dashboardDateTime {
+    color: #94A3B8;
+    background-color: #182235;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QFrame#emptyStateBox {
+    background-color: #111827;
+    border: 1px dashed #263449;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+/* ==========================================================================
+   Phase 5 Extensions - Dialogs, Date/Time Inputs & Table Action Buttons
+   ========================================================================== */
+
+QDialog#cyberDialog {
+    background-color: #0B1120;
+    color: #F8FAFC;
+}
+
+QDateEdit,
+QTimeEdit {
+    background-color: #111827;
+    color: #F8FAFC;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+QDateEdit:focus,
+QTimeEdit:focus {
+    border: 1px solid #3B82F6;
+}
+
+QDateEdit:disabled,
+QTimeEdit:disabled {
+    background-color: #0F172A;
+    color: #64748B;
+    border-color: #1E293B;
+}
+
+QPushButton#tableActionBtn,
+QPushButton#tableDeleteBtn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}

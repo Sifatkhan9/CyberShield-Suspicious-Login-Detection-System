@@ -1,0 +1,8 @@
+# CyberShield Users Data File (DEMO DATASET FOR TESTING)
+# Format: user_id|username|full_name|email|status|notes
+USR-0001|ali|Ali Raza|ali.raza@cybershield.local|ACTIVE|Senior Systems Engineer
+USR-0002|sara|Sara Khan|sara.khan@cybershield.local|ACTIVE|Security Analyst
+USR-0003|ahmed|Ahmed Tariq|ahmed.tariq@cybershield.local|ACTIVE|Database Administrator
+USR-0004|usman|Usman Malik|usman.malik@cybershield.local|INACTIVE|Deactivated intern account
+USR-0005|bilal|Bilal Hussain|bilal.hussain@cybershield.local|ACTIVE|DevOps Lead
+USR-0006|fatima|Fatima Noor|fatima.noor@cybershield.local|ACTIVE|IT Operations

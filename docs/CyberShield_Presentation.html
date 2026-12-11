@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CyberShield — Suspicious Login Detection System</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --cyan: #0891b2;
+    --cyan-soft: #ecfeff;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "Segoe UI", -apple-system, sans-serif;
+    background: #e2e8f0;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .toolbar-title { font-weight: 700; font-size: 14px; color: var(--text); }
+  .toolbar-controls { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--bg); border-color: var(--blue); color: var(--blue); }
+  .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-primary:hover { background: #1d4ed8; color: #fff; }
+  .slide-counter { font-size: 13px; font-weight: 600; color: var(--muted); min-width: 60px; text-align: center; }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1180px;
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+    overflow: hidden;
+    position: relative;
+    flex-direction: column;
+    padding: 34px 44px 26px;
+  }
+  .slide.active { display: flex; }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+  }
+
+  .kicker {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+  h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.1; }
+  h2 { font-size: 27px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; flex: 1; align-items: center; }
+  .grid-2-rev { display: grid; grid-template-columns: 1.28fr 0.88fr; gap: 24px; flex: 1; align-items: stretch; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+  .card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .screen-frame {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .screen-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    background: #0b1120;
+  }
+  .screen-caption {
+    text-align: center;
+    font-size: 11px;
+    color: var(--subtle);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .badge-high { background: var(--red-soft); color: var(--red); }
+  .badge-med  { background: var(--amber-soft); color: var(--amber); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan); }
+  .badge-green { background: var(--green-soft); color: var(--green); }
+
+  .stack { display: flex; flex-direction: column; gap: 11px; }
+  .rule-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+  }
+  .rule-row strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .rule-row span.desc { font-size: 11.5px; color: var(--muted); }
+
+  .accent-left { border-left: 4px solid var(--blue); }
+  .accent-red { border-left: 4px solid var(--red); }
+  .accent-amber { border-left: 4px solid var(--amber); }
+  .accent-green { border-left: 4px solid var(--green); }
+
+  .kpi-val { font-size: 26px; font-weight: 800; margin-bottom: 2px; }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--subtle);
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .slide { display: flex !important; box-shadow: none; border: none; page-break-after: always; max-width: 100%; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">CyberShield — 6-Slide Project Presentation (Light Theme)</div>
+  <div class="toolbar-controls">
+    <button class="btn" onclick="prevSlide()">← Previous</button>
+    <span class="slide-counter" id="counter">1 / 6</span>
+    <button class="btn btn-primary" onclick="nextSlide()">Next →</button>
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+  <div class="grid-2">
+    <div>
+      <div class="kicker">SEMESTER PROJECT  •  C++17 &amp; QT 6 WIDGETS</div>
+      <h1>CyberShield</h1>
+      <div style="font-size: 21px; font-weight: 700; color: var(--cyan); margin: 6px 0 16px;">
+        Suspicious Login Detection System
+      </div>
+      <p style="font-size: 14px; color: var(--muted); line-height: 1.6;">
+        An offline, rule-based C++ desktop security platform that analyzes authentication records, detects suspicious login behavior, and empowers administrators with real-time alerts and visual analytics.
+      </p>
+      <div class="pills">
+        <span class="pill">C++17</span>
+        <span class="pill">Qt 6 Widgets</span>
+        <span class="pill">CMake</span>
+        <span class="pill">QSS Dark UI</span>
+        <span class="pill">Local Storage</span>
+      </div>
+      <div class="card">
+        <h3>Programming Fundamentals — Semester Project</h3>
+        <p>Standalone Windows Desktop Application • 10 Complete Phases • Transparent Rule-Based Detection &amp; Reporting</p>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <img src="screenshots/01_login.png" alt="CyberShield Login Screen" />
+      <div class="screen-caption">Live Screenshot — Administrator Login Screen (Two-Panel UI)</div>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>1 / 6</span></div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <div class="kicker">01  •  PROBLEM &amp; SOLUTION</div>
+  <h2>Why CyberShield? Turning Raw Logs into Security Insights</h2>
+  <div class="subtitle">Manual log review is slow and error-prone. CyberShield automates detection offline.</div>
+  <div class="grid-2">
+    <div class="stack">
+      <div class="card accent-red">
+        <h3>Manual Log Review Fails</h3>
+        <p>Scanning raw authentication logs line by line makes it easy to miss brute-force streaks and repeated failures.</p>
+      </div>
+      <div class="card accent-amber">
+        <h3>Hidden Attack Patterns</h3>
+        <p>Off-hours logins (12 AM–5 AM), unregistered usernames, and logins succeeding after multiple failures blend into normal traffic.</p>
+      </div>
+      <div class="card accent-green">
+        <h3>Our Solution: CyberShield</h3>
+        <p>A clean native C++ desktop console that parses local records, runs 5 transparent detection rules, and surfaces live KPIs and posture status.</p>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <img src="screenshots/02_dashboard.png" alt="CyberShield Dashboard" />
+      <div class="screen-caption">Live Screenshot — Data-Driven Security Dashboard (Real Demo Scan)</div>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>2 / 6</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+  <div class="kicker">02  •  ARCHITECTURE</div>
+  <h2>Clean Layered C++17 &amp; Qt 6 Architecture</h2>
+  <div class="subtitle">Strict separation between UI presentation, business managers, detection rules, and local storage.</div>
+  <div class="grid-4" style="margin-bottom: 18px; flex: 1;">
+    <div class="card">
+      <span class="badge badge-blue" style="margin-bottom: 10px;">src/UI/</span>
+      <h3>1. Presentation Layer</h3>
+      <p style="margin-top: 8px;">• LoginWindow &amp; MainWindow<br/>• 6 Pages via QStackedWidget<br/>• Reusable StatCard &amp; Charts<br/>• Global dark_theme.qss</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-cyan" style="margin-bottom: 10px;">src/Managers/</span>
+      <h3>2. Manager Layer</h3>
+      <p style="margin-top: 8px;">• LogManager &amp; UserManager<br/>• DetectionManager &amp; AlertManager<br/>• AnalyticsManager (CSV/PDF)<br/>• SettingsManager &amp; Dashboard</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-green" style="margin-bottom: 10px;">src/Core &amp; Models/</span>
+      <h3>3. Core &amp; Models</h3>
+      <p style="margin-top: 8px;">• AuthManager (Sessions)<br/>• DetectionEngine (5 Rules)<br/>• LoginRecord, User, Finding<br/>• AppSettings (Thresholds)</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-med" style="margin-bottom: 10px;">data/</span>
+      <h3>4. Local Storage</h3>
+      <p style="margin-top: 8px;">• users.txt &amp; logins.txt<br/>• findings.txt (Alerts &amp; Notes)<br/>• settings.json (QSaveFile)<br/>• admin_config.txt</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3 style="color: var(--blue);">Qt Signals &amp; Slots</h3>
+      <p>Decoupled navigation and automatic cross-page updates when records, alerts, or settings change.</p>
+    </div>
+    <div class="card">
+      <h3 style="color: var(--blue);">Modern C++17 &amp; STL</h3>
+      <p>Built with <code>std::vector</code>, <code>std::map</code>, <code>std::optional</code>, smart pointers, and clean OOP encapsulation.</p>
+    </div>
+    <div class="card">
+      <h3 style="color: var(--blue);">Zero External Databases</h3>
+      <p>100% offline local storage with malformed-line resilience, deduplication, and atomic writes.</p>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>3 / 6</span></div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+  <div class="kicker">03  •  DETECTION ENGINE &amp; ALERTS</div>
+  <h2>5-Rule Chronological Detection Engine</h2>
+  <div class="subtitle">Grouped per user, sorted oldest-to-newest, evaluated cleanly, and deduplicated across scans.</div>
+  <div class="grid-2">
+    <div class="stack">
+      <div class="rule-row">
+        <div><strong>Rule 1: 3 Consecutive Failed Logins</strong><span class="desc">Counter resets automatically after any successful login.</span></div>
+        <span class="badge badge-med">MEDIUM</span>
+      </div>
+      <div class="rule-row">
+        <div><strong>Rule 2: 5+ Failed Attempts (24h Window)</strong><span class="desc">Sliding 24-hour burst detection prevents brute-force flooding.</span></div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div class="rule-row">
+        <div><strong>Rule 3: Unusual Login Hours (12 AM – 5 AM)</strong><span class="desc">Flags off-hours successful authentications (configurable).</span></div>
+        <span class="badge badge-med">MEDIUM</span>
+      </div>
+      <div class="rule-row">
+        <div><strong>Rule 4: Success After 3+ Failures</strong><span class="desc">Highlights potential post-brute-force account compromise.</span></div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div class="rule-row">
+        <div><strong>Rule 5: Unknown Username</strong><span class="desc">Cross-checked against registered accounts in UserManager.</span></div>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <img src="screenshots/05_alerts.png" alt="CyberShield Security Alerts" />
+      <div class="screen-caption">Live Screenshot — Security Alerts (New → Acknowledged → Resolved Workflow)</div>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>4 / 6</span></div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+  <div class="kicker">04  •  ANALYTICS &amp; CONFIGURATION</div>
+  <h2>Visual Analytics, Exports &amp; Live Rule Settings</h2>
+  <div class="subtitle">Native Qt vector charts, one-click CSV/PDF reports, and runtime rule tuning via settings.json.</div>
+  <div class="grid-2-rev">
+    <div class="screen-frame">
+      <img src="screenshots/06_reports.png" alt="CyberShield Reports & Analytics" />
+      <div class="screen-caption">Live Screenshot — Reports &amp; Analytics (Custom QPainter Bar &amp; Donut Charts)</div>
+    </div>
+    <div class="stack" style="justify-content: space-between;">
+      <div class="card accent-left">
+        <h3>Custom QPainter Vector Charts</h3>
+        <p>Daily Successful vs. Failed bar chart, status donut ring, and rule breakdown with zero external chart dependencies.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--cyan);">
+        <h3>UTF-8 CSV &amp; A4 PDF Export</h3>
+        <p>RFC 4180 escaped CSV files and native <code>QPdfWriter</code> executive reports respecting active date filters.</p>
+      </div>
+      <div class="card accent-green">
+        <h3>Live Configurable Rules</h3>
+        <p>Tune thresholds, 24h window, and unusual hours in Settings — saved to <code>data/settings.json</code> for future scans.</p>
+      </div>
+      <div class="card accent-amber">
+        <h3>Backup, Restore &amp; Security</h3>
+        <p>Timestamped folder backup, validated restore with confirmation, and admin password updates.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>5 / 6</span></div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+  <div class="kicker">05  •  VERIFICATION &amp; LIVE DEMO</div>
+  <h2>Tested End-to-End &amp; Ready for Live Demonstration</h2>
+  <div class="subtitle">All 10 engineering phases completed, verified with unit tests, and packaged for 1-click Windows launch.</div>
+  <div class="grid-4" style="margin-bottom: 16px;">
+    <div class="card"><div class="kpi-val" style="color: var(--blue);">10 / 10</div><div class="kpi-lbl">Phases Completed</div></div>
+    <div class="card"><div class="kpi-val" style="color: var(--green);">15 / 15</div><div class="kpi-lbl">Detection Unit Tests Passed</div></div>
+    <div class="card"><div class="kpi-val" style="color: var(--cyan);">0 Errors</div><div class="kpi-lbl">Clean C++17 / Qt 6 Build</div></div>
+    <div class="card"><div class="kpi-val" style="color: var(--amber);">1-Click</div><div class="kpi-lbl">Standalone Windows App</div></div>
+  </div>
+  <div class="grid-2" style="align-items: stretch;">
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <h3 style="font-size: 16px; margin-bottom: 12px;">Live Demonstration Walkthrough</h3>
+        <div class="stack" style="gap: 8px; font-size: 12.5px; color: var(--muted);">
+          <div><strong>1.</strong> Double-click <strong>CyberShield</strong> on Desktop &amp; sign in (<code>admin</code> / <code>admin123</code>)</div>
+          <div><strong>2.</strong> Click <strong>Run Security Scan</strong> on Dashboard to trigger all 5 rules</div>
+          <div><strong>3.</strong> Explore <strong>Login Records</strong> &amp; <strong>User Management</strong> filters &amp; details</div>
+          <div><strong>4.</strong> Investigate an alert, add <strong>Notes</strong>, and mark <strong>Resolved</strong></div>
+          <div><strong>5.</strong> Open <strong>Reports &amp; Analytics</strong> to view charts &amp; export CSV / PDF</div>
+          <div><strong>6.</strong> Adjust rules in <strong>Settings</strong>, test <strong>Backup Data</strong> &amp; <strong>Logout</strong></div>
+        </div>
+      </div>
+      <div style="margin-top: 14px; padding: 10px 14px; background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 10px; color: var(--blue); font-weight: 700; text-align: center; font-size: 13.5px;">
+        Thank You! — Ready for Live Demo &amp; Questions
+      </div>
+    </div>
+    <div class="screen-frame">
+      <img src="screenshots/07_settings.png" alt="CyberShield Settings" />
+      <div class="screen-caption">Live Screenshot — Configurable Detection Rules &amp; Backup Settings</div>
+    </div>
+  </div>
+  <div class="footer"><span>CyberShield • Suspicious Login Detection System</span><span>6 / 6</span></div>
+</section>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+  }
+  function nextSlide() { showSlide(current + 1); }
+  function prevSlide() { showSlide(current - 1); }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  });
+</script>
+</body>
+</html>

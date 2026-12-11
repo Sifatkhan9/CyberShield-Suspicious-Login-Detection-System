@@ -1,0 +1,2 @@
+# CyberShield Security Alerts Data File
+# Format (upcoming in Phase 2+): alert_id|timestamp|severity|username|description

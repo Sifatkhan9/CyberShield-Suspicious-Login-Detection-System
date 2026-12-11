@@ -1,0 +1,16 @@
+# OPTIONAL DEMO DATA FILE (FOR TESTING ONLY)
+# ==========================================
+# This file is NOT loaded automatically by CyberShield.
+# To test the dashboard with sample records, copy these lines into data/logins.txt
+# (and build/data/logins.txt) and click Refresh on the Dashboard.
+#
+# Format: username|date|time|result
+
+Ali|2026-12-01|10:30 AM|SUCCESS
+Ahmed|2026-12-01|11:15 AM|FAILED
+Sara|2026-12-01|12:05 PM|SUCCESS
+Usman|2026-12-01|02:15 AM|FAILED
+Bilal|2026-12-02|09:10 AM|SUCCESS
+Ahmed|2026-12-02|09:14 AM|FAILED
+unknown_user|2026-12-02|03:42 AM|FAILED
+Sara|2026-12-03|08:50 AM|SUCCESS

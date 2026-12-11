@@ -1,0 +1,22 @@
+# CyberShield Login Records Data File (DEMO DATASET FOR TESTING)
+# Format: record_id|username|date|time|result|notes
+REC-0001|ali|2026-12-02|09:05 AM|SUCCESS|Morning workstation login
+REC-0002|sara|2026-12-02|09:20 AM|SUCCESS|Routine shift start
+REC-0003|fatima|2026-12-03|10:00 AM|SUCCESS|Standard login
+REC-0004|bilal|2026-12-03|10:45 AM|FAILED|Typo on first attempt
+REC-0005|bilal|2026-12-03|10:46 AM|SUCCESS|Logged in on second attempt
+REC-0006|ali|2026-12-04|08:55 AM|SUCCESS|Morning login
+REC-0007|fatima|2026-12-05|01:15 PM|SUCCESS|Afternoon session
+REC-0008|ahmed|2026-12-06|09:10 AM|FAILED|Wrong password attempt 1
+REC-0009|ahmed|2026-12-06|09:12 AM|FAILED|Wrong password attempt 2
+REC-0010|ahmed|2026-12-06|09:15 AM|FAILED|Wrong password attempt 3 (triggers Rule 1)
+REC-0011|ahmed|2026-12-06|09:18 AM|SUCCESS|Succeeded after 3 failures (triggers Rule 4)
+REC-0012|sara|2026-12-07|02:15 AM|SUCCESS|Off-hours maintenance login (triggers Rule 3)
+REC-0013|usman|2026-12-07|11:00 AM|FAILED|Deactivated account attempt 1
+REC-0014|usman|2026-12-07|11:05 AM|FAILED|Deactivated account attempt 2
+REC-0015|usman|2026-12-07|11:10 AM|FAILED|Deactivated account attempt 3
+REC-0016|usman|2026-12-07|11:15 AM|FAILED|Deactivated account attempt 4
+REC-0017|usman|2026-12-07|11:20 AM|FAILED|5th failure in 24h (triggers Rule 2)
+REC-0018|unknown_intruder|2026-12-07|04:10 PM|FAILED|Unregistered username (triggers Rule 5)
+REC-0019|bilal|2026-12-08|03:40 AM|SUCCESS|Early morning deploy login (triggers Rule 3)
+REC-0020|root_test|2026-12-08|09:00 AM|FAILED|Unknown privileged username probe (triggers Rule 5)

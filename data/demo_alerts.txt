@@ -1,0 +1,10 @@
+# OPTIONAL DEMO ALERTS FILE (FOR TESTING ONLY)
+# ============================================
+# This file is NOT loaded automatically by CyberShield.
+# To test alert counts on the dashboard, copy these lines into data/alerts.txt
+# (and build/data/alerts.txt) and click Refresh on the Dashboard.
+#
+# Format: alert_id|timestamp|severity|username|description
+
+ALT-001|2026-12-01 02:15|HIGH|Usman|Unusual login time detected at 02:15 AM
+ALT-002|2026-12-02 03:42|HIGH|unknown_user|Login attempt with unknown username

@@ -1,0 +1,9 @@
+# CyberShield - Example Administrator Configuration
+# =================================================
+# Copy this file to "data/admin_config.txt" and update the demo values as needed.
+#
+# NOTICE: Local plain-text configuration is strictly for offline student
+# demonstration purposes and is NOT suitable for production security.
+
+username=admin
+password=admin123

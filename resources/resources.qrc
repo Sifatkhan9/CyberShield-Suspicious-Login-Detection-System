@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/">
+        <file>styles/dark_theme.qss</file>
+        <file>icons/cybershield_logo.svg</file>
+        <file>icons/dashboard.svg</file>
+        <file>icons/login_records.svg</file>
+        <file>icons/users.svg</file>
+        <file>icons/alerts.svg</file>
+        <file>icons/reports.svg</file>
+        <file>icons/settings.svg</file>
+        <file>icons/logout.svg</file>
+        <file>icons/bell.svg</file>
+        <file>icons/activity.svg</file>
+        <file>icons/check_circle.svg</file>
+        <file>icons/x_circle.svg</file>
+        <file>icons/warning.svg</file>
+        <file>icons/eye.svg</file>
+        <file>icons/eye_off.svg</file>
+        <file>icons/refresh.svg</file>
+    </qresource>
+</RCC>

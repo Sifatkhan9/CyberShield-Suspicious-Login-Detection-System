@@ -1,0 +1,10 @@
+# CyberShield Security Findings Data File
+# Format: finding_id|record_id|username|rule|risk_level|detected_at|review_status|description|updated_at|investigation_notes
+FND-0001|REC-0010|ahmed|Three Consecutive Failed Logins|MEDIUM|2026-12-06 09:15:00|NEW|Three consecutive failed login attempts detected.|2026-12-06 09:15:00|
+FND-0002|REC-0011|ahmed|Success After Multiple Failures|HIGH|2026-12-06 09:18:00|NEW|Successful login after multiple failed attempts.|2026-12-06 09:18:00|
+FND-0003|REC-0019|bilal|Unusual Login Hours|MEDIUM|2026-12-08 03:40:00|NEW|Successful login during unusual hours.|2026-12-08 03:40:00|
+FND-0004|REC-0020|root_test|Unknown Username|HIGH|2026-12-08 09:00:00|NEW|Login attempt associated with an unknown username.|2026-12-08 09:00:00|
+FND-0005|REC-0012|sara|Unusual Login Hours|MEDIUM|2026-12-07 02:15:00|NEW|Successful login during unusual hours.|2026-12-07 02:15:00|
+FND-0006|REC-0018|unknown_intruder|Unknown Username|HIGH|2026-12-07 16:10:00|NEW|Login attempt associated with an unknown username.|2026-12-07 16:10:00|
+FND-0007|REC-0015|usman|Three Consecutive Failed Logins|MEDIUM|2026-12-07 11:10:00|NEW|Three consecutive failed login attempts detected.|2026-12-07 11:10:00|
+FND-0008|REC-0017|usman|Five Failed Login Attempts|HIGH|2026-12-07 11:20:00|NEW|Multiple failed login attempts detected.|2026-12-07 11:20:00|
